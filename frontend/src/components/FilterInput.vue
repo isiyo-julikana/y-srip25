@@ -76,7 +76,7 @@ function clear() {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  min-width: 180px;
+  width: 100%; /* Занимаем всю ширину, которую даст родитель */
 }
 
 .filter-input__label {
@@ -87,10 +87,12 @@ function clear() {
 
 .filter-input__wrapper {
   position: relative;
+  width: 100%; /* Важно для позиционирования кнопки "×" */
 }
 
 .filter-input__control {
   width: 100%;
+  box-sizing: border-box; /* ← Это решит проблему с вылезанием за экран */
   padding: 8px 32px 8px 12px;
   border: 1px solid #d1d5db;
   border-radius: 6px;

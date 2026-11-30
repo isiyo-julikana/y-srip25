@@ -217,14 +217,26 @@ function formatDate(iso) {
 </template>
 
 <style scoped>
-.equipment-list { display: flex; flex-direction: column; gap: 20px; }
+.equipment-list { display: flex; flex-direction: column; gap: 20px; min-width: 0;  }
 
 .equipment-list__header {
   display: flex; align-items: center; justify-content: space-between;
   gap: 12px; flex-wrap: wrap;
 }
 .equipment-list__title { margin: 0; font-size: 22px; }
-.equipment-list__filters { display: flex; gap: 12px; flex-wrap: wrap; }
+.equipment-list__filters { 
+  display: flex; 
+  gap: 12px; 
+  flex-wrap: wrap; 
+}
+.equipment-list__filters > * { 
+  flex: 1 1 200px; 
+  min-width: 0; 
+  max-width: 320px;
+}
+.equipment-list__filters > *:first-child { 
+  flex: 2 1 56px; 
+}
 
 .equipment-list__state {
   padding: 40px; text-align: center; color: #6b7280;
@@ -234,7 +246,7 @@ function formatDate(iso) {
 
 .equipment-list__table-wrap {
   overflow-x: auto; background: #ffffff;
-  border: 1px solid #d1d5db; border-radius: 8px;
+  border: 1px solid #d1d5db; border-radius: 8px; min-width: 0;
 }
 .table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .table th, .table td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
@@ -270,7 +282,19 @@ function formatDate(iso) {
 .btn--primary:hover { background: #1d4ed8; }
 
 @media (max-width: 480px) {
-  .equipment-list__header { flex-direction: column; align-items: flex-start; }
-  .equipment-list__filters { flex-direction: column; }
+  .equipment-list__header { 
+    flex-direction: column; 
+    align-items: flex-start; 
+  }
+  
+  .equipment-list__filters { 
+    flex-direction: column; 
+    gap: 10px;
+  }
+  
+  .equipment-list__filters > * { 
+    flex: none; 
+    width: 100%; 
+    max-width: none;   
 }
-</style>
+}</style>
