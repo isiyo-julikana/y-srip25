@@ -73,17 +73,63 @@
 ---
 
 ## Структура репозитория
+
+```text
 y-srip25/
-├── README.md # этот файл
-├── .gitignore # исключения: .env, node_modules, pycache, …
-├── .env.example # пример переменных окружения (без секретов)
-├── docs/ # документация
-│ ├── ТЗ_ЛабУчёт.docx # ТЗ по ГОСТ 34.602-2020 (ПР1)
-│ ├── er-diagram.png # ER-диаграмма (ПР1)
-│ └── user-guide.md # руководство пользователя (появится к ПР5)
-├── mockups/ # макеты экранов (ПР1)
-├── backend/ # серверная часть (ПР3, ПР5) — появится позже
-└── frontend/ # клиентская часть (ПР2, ПР4) — появится позже
+├── README.md                 # Этот файл: описание, инструкция, чек-лист
+├── .gitignore                # Исключения (node_modules, .env, dist и т.д.)
+├── .env.example              # Пример переменных окружения
+│
+├── docs/                     # Документация проекта
+│   ├── ТЗ_ЛабУчёт.docx       # Техническое задание по ГОСТ 34.602-2020 (ПР1)
+│   ├── er-diagram.png        # ER-диаграмма (ПР1)
+│   ├── er-diagram.dbml       # Исходник ER-диаграммы (ПР1)
+│   └── user-guide.md         # Руководство пользователя (появится к ПР5)
+│
+├── mockups/                  # Макеты экранов (ПР1)
+│   ├── wireframes.html       # Исходный HTML всех макетов
+│   ├── 01-login.png          # Скриншоты экранов ...
+│   └── ...
+│
+├── frontend/                 # Клиентская часть (ПР2)
+│   ├── package.json          # Зависимости (Vue 3, Vite, Router, Pinia)
+│   ├── vite.config.js        # Конфигурация сборщика
+│   ├── index.html            # Точка входа браузера
+│   └── src/
+│       ├── main.js           # Инициализация Vue, Router, Pinia
+│       ├── App.vue           # Общий макет (шапка, контент, подвал)
+│       ├── api/              # Слой данных (моки для ПР2, API для ПР3)
+│       │   ├── mockData.js   # 18 записей оборудования, 12 материалов
+│       │   ├── equipment.js  # Функции работы с оборудованием
+│       │   └── materials.js  # Функции работы с материалами
+│       ├── components/       # Переиспользуемые компоненты (7 шт.)
+│       │   ├── AppHeader.vue
+│       │   ├── AppFooter.vue
+│       │   ├── FilterInput.vue
+│       │   ├── StatusBadge.vue
+│       │   ├── EquipmentCard.vue
+│       │   ├── PaginationBar.vue
+│       │   └── EquipmentForm.vue
+│       ├── router/           
+│       │   └── index.js      # Маршрутизация и страница 404
+│       ├── stores/           
+│       │   └── equipment.js  # Pinia-хранилище для списка оборудования
+│       ├── views/            # Экраны приложения (9 шт.)
+│       │   ├── EquipmentListView.vue
+│       │   ├── EquipmentCreateView.vue
+│       │   ├── EquipmentEditView.vue
+│       │   ├── EquipmentDetailView.vue
+│       │   ├── MaterialsListView.vue
+│       │   ├── RequestsListView.vue
+│       │   ├── AnalyticsView.vue
+│       │   ├── LoginView.vue
+│       │   └── NotFoundView.vue
+│       └── assets/           # Статические ресурсы (стили, изображения)
+│
+└── backend/                  # Серверная часть (появится в ПР3)
+    ├── app/                  # FastAPI приложение
+    ├── alembic/              # Миграции базы данных
+    └── tests/                # Тесты
 
 ---
 
@@ -94,7 +140,7 @@ y-srip25/
 cd frontend
 npm install
 npm run dev
-
+```
 Приложение будет доступно по адресу: http://localhost:5173
 
 ## Переменные окружения
