@@ -7,7 +7,10 @@ import { getLaboratories, writeOffEquipment } from '@/api/equipment'
 import FilterInput from '@/components/FilterInput.vue'
 import PaginationBar from '@/components/PaginationBar.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
+import { useAuthStore } from '@/stores/auth'
 
+const authStore = useAuthStore()
+const isHead = computed(() => authStore.userRole === 'head')
 const router = useRouter()
 const store = useEquipmentStore()
 const { items, total, loading, error, filters, sort, order, page, per_page } =
@@ -108,7 +111,7 @@ function formatDate(iso) {
   <section class="equipment-list">
     <header class="equipment-list__header">
       <h1 class="equipment-list__title">Оборудование</h1>
-      <button type="button" class="btn btn--primary" @click="goToCreate">
+      <button v-if="isHead" type="button" class="btn btn--primary" @click="goToCreate">
         + Добавить
       </button>
     </header>
@@ -188,15 +191,17 @@ function formatDate(iso) {
               <td><StatusBadge :status="item.status" /></td>
               <td class="actions">
                 <button type="button" class="link" @click="goToDetail(item)">Открыть</button>
-                <button type="button" class="link" @click="goToEdit(item)">Изменить</button>
-                <button
-                  v-if="item.status !== 'written_off'"
-                  type="button"
-                  class="link link--danger"
-                  @click="onWriteOff(item)"
-                >
-                  Списать
-                </button>
+                <template v-if="isHead">
+                  <button type="button" class="link" @click="goToEdit(item)">Изменить</button>
+                  <button
+                    v-if="item.status !== 'written_off'"
+                    type="button"
+                    class="link link--danger"
+                    @click="onWriteOff(item)"
+                  >
+                    Списать
+                  </button>
+                </template>
               </td>
             </tr>
           </tbody>

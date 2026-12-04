@@ -1,5 +1,15 @@
 <script setup>
+import { useAuthStore } from '@/stores/auth'
+import { useRouter } from 'vue-router'
 import { RouterLink } from 'vue-router'
+
+const authStore = useAuthStore()
+const router = useRouter()
+
+function handleLogout() {
+  authStore.logout()
+  router.push({ name: 'login' })
+}
 
 const links = [
   { to: '/equipment', label: 'Оборудование' },
@@ -31,8 +41,16 @@ const links = [
           {{ link.label }}
         </RouterLink>
       </nav>
-
-      <RouterLink to="/login" class="app-header__login">Войти</RouterLink>
+      <div v-if="authStore.token" class="app-header__user">
+        <span style="font-size: 14px; margin-right: 12px; color: #e5e7eb;">
+          {{ authStore.userName }}
+        </span>
+        <button class="app-header__login" @click="handleLogout" style="cursor: pointer;">
+          Выйти
+        </button>
+      </div>
+      
+      <RouterLink v-else to="/login" class="app-header__login">Войти</RouterLink>
     </div>
   </header>
 </template>
