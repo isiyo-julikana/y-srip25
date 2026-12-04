@@ -1,8 +1,10 @@
 <script setup>
+import { useAuthStore } from '@/stores/auth'
 import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
+const authStore = useAuthStore()
 
 const form = reactive({ username: '', password: '' })
 const errors = reactive({})
@@ -19,11 +21,18 @@ function validate() {
 async function onSubmit() {
   if (!validate()) return
   submitting.value = true
-  // Заготовка: реальная аутентификация будет в ПР3.
-  setTimeout(() => {
-    submitting.value = false
+  errors.general = null // Очищаем общие ошибки
+
+  try {
+    await authStore.login(form.username, form.password)
+    // Если логин успешен, переходим на главную
     router.push({ name: 'equipment-list' })
-  }, 300)
+  } catch (e) {
+    // Если сервер вернул 401 (неверный пароль)
+    errors.general = 'Неверный логин или пароль'
+  } finally {
+    submitting.value = false
+  }
 }
 </script>
 

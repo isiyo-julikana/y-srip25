@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { STATUS_LABELS } from '@/api/mockData'
+import { STATUS_LABELS } from '@/constants'
 
 const props = defineProps({
   status: { type: String, required: true },

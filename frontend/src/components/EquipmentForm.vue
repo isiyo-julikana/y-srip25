@@ -1,7 +1,7 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue'
-import { isInventoryNumberUnique, getLaboratories } from '@/api/equipment'
-import { STATUS_LABELS } from '@/api/mockData'
+import { getLaboratories } from '@/api/equipment'
+import { STATUS_LABELS } from '@/constants'
 
 const props = defineProps({
   mode: {
@@ -28,7 +28,6 @@ const form = reactive({
 const errors = reactive({})
 const laboratories = ref([])
 const loadingLabs = ref(false)
-const checkingInventory = ref(false)
 
 const isEdit = computed(() => props.mode === 'edit')
 const title = computed(() =>
@@ -91,17 +90,6 @@ function validateField(field) {
   }
 }
 
-async function checkInventoryUnique() {
-  if (!form.inventory_number.trim()) return
-  checkingInventory.value = true
-  try {
-    const excludeId = isEdit.value ? props.initial?.id : null
-    const unique = await isInventoryNumberUnique(form.inventory_number, excludeId)
-    if (!unique) errors.inventory_number = 'Инвентарный номер уже существует'
-  } finally {
-    checkingInventory.value = false
-  }
-}
 
 function validateAll() {
   ;['inventory_number', 'name', 'laboratory_id', 'commissioning_date'].forEach(validateField)
@@ -110,7 +98,6 @@ function validateAll() {
 
 async function onSubmit() {
   if (!validateAll()) return
-  await checkInventoryUnique()
   if (Object.keys(errors).length > 0) return
 
   emit('submit', {
@@ -213,7 +200,7 @@ async function onSubmit() {
       <button
         type="submit"
         class="equipment-form__btn equipment-form__btn--primary"
-        :disabled="submitting || checkingInventory"
+        :disabled="submitting">
       >
         {{ submitting ? 'Сохранение…' : isEdit ? 'Сохранить' : 'Создать' }}
       </button>
