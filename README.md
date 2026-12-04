@@ -92,7 +92,41 @@ y-srip25/
 │   ├── requirements.txt      # Зависимости Python
 │   └── main.py               # Точка входа FastAPI
 └── frontend/ # клиентская часть 
+    ├── package.json          # Зависимости (Vue 3, Vite, Router, Pinia)
+    ├── vite.config.js        # Конфигурация сборщика
+    ├── index.html            # Точка входа браузера
+    └── src/
+        ├── main.js           # Инициализация Vue, Router, Pinia
+        ├── App.vue           # Общий макет (шапка, контент, подвал)
+        ├── api/              # Слой данных (моки для ПР2, API для ПР3)
+        │   ├── mockData.js   # 18 записей оборудования, 12 материалов
+        │   ├── equipment.js  # Функции работы с оборудованием
+        │   └── materials.js  # Функции работы с материалами
+        ├── components/       # Переиспользуемые компоненты (7 шт.)
+        │   ├── AppHeader.vue
+        │   ├── AppFooter.vue
+        │   ├── FilterInput.vue
+        │   ├── StatusBadge.vue
+        │   ├── EquipmentCard.vue
+        │   ├── PaginationBar.vue
+        │   └── EquipmentForm.vue
+        ├── router/           
+        │   └── index.js      # Маршрутизация и страница 404
+        ├── stores/           
+        │   └── equipment.js  # Pinia-хранилище для списка оборудования
+        ├── views/            # Экраны приложения (9 шт.)
+        │   ├── EquipmentListView.vue
+        │   ├── EquipmentCreateView.vue
+        │   ├── EquipmentEditView.vue
+        │   ├── EquipmentDetailView.vue
+        │   ├── MaterialsListView.vue
+        │   ├── RequestsListView.vue
+        │   ├── AnalyticsView.vue
+        │   ├── LoginView.vue
+        │   └── NotFoundView.vue
+        └── assets/           # Статические ресурсы (стили, изображения)
 
+```
 ---
 
 ## Запуск проекта
@@ -127,7 +161,7 @@ API будет доступно по адресу: http://localhost:8000.
 cd frontend
 npm install
 npm run dev
-
+```
 Приложение будет доступно по адресу: http://localhost:5173
 ```
 
@@ -149,7 +183,7 @@ npm run dev
 - [x] Слой данных вынесен в `src/api/`, мок-данные содержат 18 единиц оборудования и 12 материалов.
 - [x] Проверена адаптивность при ширине экрана 360 px.
 
-### ПР3 — Серверная часть, БД и CRUD (✅ сделано)
+### ПР3 — Серверная часть, БД и CRUD (сделано)
 
 - [x] Создана база данных PostgreSQL (6 таблиц), настроены связи и ограничения.
 - [x] Настроены миграции Alembic, база разворачивается с нуля.
