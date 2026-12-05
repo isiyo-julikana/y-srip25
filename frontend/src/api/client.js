@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:8000/api'
+const API_BASE_URL = 'http://localhost:8000/api/v1'
 
 export async function apiClient(endpoint, options = {}) {
   const token = localStorage.getItem('token')

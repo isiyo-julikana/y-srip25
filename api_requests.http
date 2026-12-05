@@ -1,0 +1,58 @@
+### Переменные
+@baseUrl = http://localhost:8000/api/v1
+@token = ВСТАВЬТЕ_СЮДА_ТОКЕН_ПОСЛЕ_ЛОГИНА
+
+### 1. Логин (получить токен)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "head1",
+  "password": "password123"
+}
+
+### 2. Получить список оборудования (с пагинацией)
+GET {{baseUrl}}/equipment?page=1&per_page=5&sort=inventory_number&order=asc
+Authorization: Bearer {{token}}
+
+### 3. Создать оборудование (только head)
+POST {{baseUrl}}/equipment
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "inventory_number": "HTTP-001",
+  "name": "Прибор из HTTP-файла",
+  "laboratory_id": 1,
+  "commissioning_date": "2025-01-01",
+  "status": "in_use"
+}
+
+### 4. Получить оборудование по ID
+GET {{baseUrl}}/equipment/1
+Authorization: Bearer {{token}}
+
+### 5. Списать оборудование
+PATCH {{baseUrl}}/equipment/1/status?status=written_off
+Authorization: Bearer {{token}}
+
+### 6. Получить аналитику
+GET {{baseUrl}}/analytics/summary?date_from=2025-01-01&date_to=2025-12-31
+Authorization: Bearer {{token}}
+
+### 7. Проверка 401 (без токена)
+GET {{baseUrl}}/equipment
+
+### 8. Проверка 404 (несуществующий ID)
+GET {{baseUrl}}/equipment/99999
+Authorization: Bearer {{token}}
+
+### 9. Проверка 422 (невалидные данные)
+POST {{baseUrl}}/equipment
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "inventory_number": "",
+  "name": ""
+}
